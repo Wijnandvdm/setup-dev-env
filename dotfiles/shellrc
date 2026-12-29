@@ -36,6 +36,17 @@ alias gl='git log --oneline --graph --decorate -20'  # last 20 commits as a grap
 alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'  # running containers
 alias dc='docker compose'  # compose subcommands: up, down, logs, ...
 
+# --- databricks -------------------------------------------------------------
+# A function rather than aliases, because an alias name cannot contain a space.
+# Anything not listed goes to the CLI as is, so `dbx jobs list` works too.
+dbx() {  # databricks: validate, deploy, destroy, profiles, login
+	case "${1:-}" in
+		validate|deploy|destroy) databricks bundle "$@" ;;
+		profiles|login)          databricks auth "$@" ;;
+		*)                       databricks "$@" ;;
+	esac
+}
+
 # --- network ----------------------------------------------------------------
 # ifconfig.me answers with the bare IP and no trailing newline, so `&& echo`
 # adds one - without it your next prompt starts on the same line as the IP.
